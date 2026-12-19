@@ -40,12 +40,14 @@ const Banner = () => {
   return (
     <div
       className={styles.banner}
-      style={{
-        backgroundSize: "cover",
-        backgroundImage: bannerImage?.backdrop_path
-          ? `url("${BANNER_BASE}${bannerImage.backdrop_path}")`
-          : "none",
-      }}
+      style={
+        bannerImage?.backdrop_path
+          ? {
+              backgroundSize: "cover",
+              backgroundImage: `url("${BANNER_BASE}${bannerImage.backdrop_path}")`,
+            }
+          : {}
+      }
     >
       <div className={styles.contents}>
         {/* netflix image  */}

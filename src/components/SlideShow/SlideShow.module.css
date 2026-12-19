@@ -2,7 +2,6 @@
   color: white;
 }
 
-/* Make wrapper stable */
 .Row {
   position: relative;
 }
@@ -10,37 +9,53 @@
 /* Swiper container */
 .Row :global(.swiper) {
   height: 265px;
-  padding: 0 50px; 
 }
 
 /* Slides */
 .Row :global(.swiper-slide) {
   display: flex;
   align-items: center;
-  height: 100%; /* remove 130% */
+  height: 100%;
 }
 
-/* Navigation buttons base style */
-.Row :global(.swiper-button-prev),
-.Row :global(.swiper-button-next) {
-  background: transparent !important;
-  color: white !important;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
+/* Custom nav buttons */
+.navPrev,
+.navNext {
+  position: absolute;
   top: 50%;
   transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.65);
+  border: none;
+  color: white;
+  font-size: 70px;
+  line-height: 1;
+  width: 60px;
+  height: 100px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, background 0.3s ease;
 }
 
-/* Smaller arrow icon */
-.Row :global(.swiper-button-prev::after),
-.Row :global(.swiper-button-next::after) {
-  font-size: 14px !important;
+.navPrev {
+  left: 0;
 }
 
-/* Show on hover */
-.Row:hover :global(.swiper-button-prev),
-.Row:hover :global(.swiper-button-next) {
+.navNext {
+  right: 0;
+}
+
+.Row:hover .navPrev,
+.Row:hover .navNext {
   opacity: 1;
   pointer-events: auto;
+}
+
+.navPrev:hover,
+.navNext:hover {
+  background: rgba(0, 0, 0, 0.9);
 }
