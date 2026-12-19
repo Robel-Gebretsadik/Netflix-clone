@@ -28,6 +28,12 @@ const SlideShow = ({ title, movies }) => {
           spaceBetween={10}
           slidesPerView={5.8}
           loop={true}
+          breakpoints={{
+            0:    { slidesPerView: 2.2, spaceBetween: 8 },
+            480:  { slidesPerView: 3.2, spaceBetween: 8 },
+            768:  { slidesPerView: 4.2, spaceBetween: 10 },
+            1024: { slidesPerView: 5.8, spaceBetween: 10 },
+          }}
         >
           {movies?.map((movie) => (
             <SwiperSlide key={movie.id}>

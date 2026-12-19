@@ -1,6 +1,6 @@
 .cardWrapper {
   position: relative;
-  width: 290px;
+  width: 100%;
   height: 198px;
   cursor: pointer;
   transition: transform 0.3s ease;
@@ -9,7 +9,7 @@
 }
 
 .poster {
-  width: 227px;
+  width: 100%;
   height: 128px;
   border-radius: 6px;
   object-fit: cover;
@@ -123,4 +123,12 @@
 }
 .tag {
   color: #ddd;
+}
+
+/* On touch devices / small screens, hide the hover card entirely
+   since CSS :hover misfires on tap and the card overflows the viewport */
+@media (hover: none), (max-width: 768px) {
+  .hoverCard {
+    display: none;
+  }
 }

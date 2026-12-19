@@ -1,12 +1,13 @@
 import logo from "../../assets/image/logo.png";
 
 import { Link } from "react-router";
-import { Search, Bell, User, ChevronDown } from "lucide-react";
+import { Search, Bell, User, ChevronDown, Menu, X } from "lucide-react";
 import styles from "./Header.module.css";
 import { useEffect, useState } from "react";
 const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   // for blur
 
   const [isScrolled, setIsScrolled] = useState(false);
@@ -110,8 +111,29 @@ const Header = () => {
               </div>
             )}
           </div>
+
+          {/* Hamburger menu button — mobile only */}
+          <button
+            className={styles.hamburger}
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile nav drawer */}
+      {isMobileMenuOpen && (
+        <nav className={styles.mobileNav}>
+          <Link className={styles.mobileNavLink} href="" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
+          <Link className={styles.mobileNavLink} href="" onClick={() => setIsMobileMenuOpen(false)}>Tv Shows</Link>
+          <Link className={styles.mobileNavLink} href="" onClick={() => setIsMobileMenuOpen(false)}>Movies</Link>
+          <Link className={styles.mobileNavLink} href="" onClick={() => setIsMobileMenuOpen(false)}>New & Popular</Link>
+          <Link className={styles.mobileNavLink} href="" onClick={() => setIsMobileMenuOpen(false)}>My List</Link>
+          <Link className={styles.mobileNavLink} href="" onClick={() => setIsMobileMenuOpen(false)}>Browse by Language</Link>
+        </nav>
+      )}
     </header>
   );
 };

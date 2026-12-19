@@ -1,5 +1,7 @@
 .title {
   color: white;
+  padding: 0 8px;
+  font-size: 1.2rem;
 }
 
 .Row {
@@ -58,4 +60,38 @@
 .navPrev:hover,
 .navNext:hover {
   background: rgba(0, 0, 0, 0.9);
+}
+
+/* Mobile: smaller swiper height, keep buttons visible and always active */
+@media (max-width: 768px) {
+  .Row :global(.swiper) {
+    height: 200px;
+  }
+
+  .navPrev,
+  .navNext {
+    opacity: 1;
+    pointer-events: auto;
+    width: 36px;
+    height: 80px;
+    font-size: 48px;
+  }
+
+  .title {
+    font-size: 1rem;
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .Row :global(.swiper) {
+    height: 170px;
+  }
+
+  .navPrev,
+  .navNext {
+    width: 28px;
+    height: 65px;
+    font-size: 36px;
+  }
 }
